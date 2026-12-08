@@ -1,0 +1,9 @@
+.env
+demo_credentials.local.txt
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/
+uploads/
+.DS_Store

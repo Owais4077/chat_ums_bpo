@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMS BPO Chat</title><link rel="stylesheet" href="/style.css"><style>[hidden]{display:none!important}.modal[hidden]{display:none!important}.password-field{position:relative}.password-field input{padding-right:64px}.password-toggle{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;color:#087bce;font-size:12px;font-weight:700;padding:5px}.primary{position:relative;z-index:2;pointer-events:auto}</style>
+</head>
+<body>
+<div id="auth" class="auth-wrap">
+  <div class="auth-card"><div class="brand-mark">U</div><h1>UMS BPO Chat</h1><p class="muted">Secure team communication</p>
+    <div class="tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+    <form id="login-form"><label>Work email<input name="email" type="email" required placeholder="you@company.com"></label><label>Password<div class="password-field"><input id="login-password" name="password" type="password" required><button id="toggle-login-password" class="password-toggle" type="button">Show</button></div></label><button id="login-submit" class="primary" type="submit">Sign in</button></form>
+    <form id="register-form" hidden><label>Full name<input name="name" required minlength="2"></label><label>Work email<input name="email" type="email" required></label><label>Department<input name="department" placeholder="Operations"></label><label>Password<input name="password" type="password" required minlength="10"></label><button class="primary">Request account</button></form>
+    <div id="auth-note" class="note"></div>
+  </div>
+</div>
+<div id="app" class="app-shell" hidden>
+ <aside class="sidebar">
+  <div class="side-brand"><div class="brand-mark small">U</div><div><b>UMS Chat</b><small>Employee workspace</small></div></div>
+  <div class="profile"><div class="avatar" id="my-avatar">U</div><div class="profile-info"><b id="my-name"></b><small id="my-dept"></small></div><button id="logout" class="icon-btn" title="Sign out">↪</button></div>
+  <div class="side-actions"><input id="search-users" placeholder="Find an employee…"><button id="new-chat" class="new-chat">＋ New chat</button></div>
+  <div class="section-label">MESSAGES</div><div id="conversation-list" class="conversation-list"></div>
+  <div id="admin-area" class="admin-area" hidden><button id="admin-btn">⚙ Admin · Approvals</button><button id="admin-add-btn">＋ Add employee</button></div>
+  <div class="side-foot">Internal company communication</div>
+ </aside>
+ <main class="chat-panel">
+  <div id="empty-state" class="empty-state"><div class="empty-icon">✉</div><h2>Your team, connected.</h2><p>Choose a conversation or start a new chat.</p></div>
+  <section id="conversation-view" hidden>
+   <header class="chat-header"><div class="avatar" id="chat-avatar">C</div><div class="chat-heading"><b id="chat-title"></b><small id="chat-subtitle">Conversation</small></div><button id="members-btn" class="ghost">Members</button></header>
+   <div id="messages" class="messages"></div>
+   <div id="typing" class="typing"></div>
+   <form id="composer" class="composer"><label class="attach-btn" title="Attach file">＋<input id="file-input" type="file" hidden></label><textarea id="message-input" rows="1" placeholder="Write a message…" maxlength="10000"></textarea><button class="send-btn">Send ↑</button></form>
+   <div class="composer-hint">Enter to send · Shift + Enter for a new line</div>
+  </section>
+ </main>
+</div>
+<div id="modal" class="modal" hidden><div class="modal-card"><button id="modal-close" class="modal-close">×</button><h2 id="modal-title"></h2><div id="modal-content"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script>
+</body></html>
